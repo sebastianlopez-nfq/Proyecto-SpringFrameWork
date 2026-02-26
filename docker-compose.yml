@@ -1,0 +1,32 @@
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: tienda_postgres
+    environment:
+      POSTGRES_DB: tienda
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth_service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+
+  product-service:
+    build: ./product-service
+    container_name: product_service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
